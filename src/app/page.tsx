@@ -1,12 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
-
 // Global shell features
 import LoadingScreen from "@/components/LoadingScreen";
 import CustomCursor from "@/components/CustomCursor";
 import ScrollProgress from "@/components/ScrollProgress";
 import Navbar from "@/components/Navbar";
+import ArchitecturalBackground from "@/components/ArchitecturalBackground";
 
 // Visual UI Sections
 import Hero from "@/components/Hero";
@@ -19,11 +18,6 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 
-// Lazy-load 3D Scene (renders WebGL only on desktop >= 768px)
-const Scene3D = dynamic(() => import("@/components/Canvas3D/Scene3D"), {
-  ssr: false,
-});
-
 export default function Home() {
   return (
     <>
@@ -35,8 +29,8 @@ export default function Home() {
       <ScrollProgress />
 
       <div className="relative min-h-screen flex flex-col z-10 overflow-x-clip">
-        {/* 3D Fixed Background */}
-        <Scene3D />
+        {/* Architectural Grid & Data Beam Background */}
+        <ArchitecturalBackground />
 
         {/* Floating Navigation */}
         <Navbar />
