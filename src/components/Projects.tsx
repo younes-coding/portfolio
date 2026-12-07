@@ -102,6 +102,43 @@ export const PROJECTS_DATA: Project[] = [
       { label: "Architecture", value: "Full Stack Next.js" },
       { label: "Deployment", value: "Vercel Edge" }
     ]
+  },
+  {
+    id: 3,
+    title: "Boutique en Ligne — Premium E-Commerce Platform",
+    subtitle: "Full Stack Laravel & React (Inertia.js) Storefront & Dashboard",
+    category: "Full Stack",
+    tagline: "Bilingual FR/AR e-commerce platform with 69-wilaya delivery & admin dashboard",
+    desc: "A full-featured bilingual (French & Arabic) e-commerce platform engineered with Laravel, Inertia.js, and React. Enables seamless 30-second cash-on-delivery ordering across all 69 Algerian wilayas, alongside a dedicated Tableau de Bord for real-time product, stock, and order management.",
+    techs: ["Laravel", "PHP 8.2", "React", "Inertia.js", "MySQL", "Railway"],
+    features: [
+      "Bilingual Storefront (FR / AR): Instant French and Arabic language switching with Cairo & Inter typography.",
+      "Express 69-Wilaya Checkout: Streamlined 30-second cash-on-delivery order workflow with live cart management.",
+      "Admin Tableau de Bord: Dedicated management panel for catalog orchestration, stock tracking, and orders.",
+      "Modern Full Stack Bridge: Built on PHP 8.2 & Laravel backend seamlessly paired with Inertia.js, React, and Vite."
+    ],
+    github: "https://github.com/younes-coding",
+    link: "https://boutique-production-63cc6554.up.railway.app/",
+    accent: "from-blue-500/20 via-cyan-500/10 to-transparent",
+    glowColor: "rgba(59, 130, 246, 0.28)",
+    image: "/projects/boutique_ecommerce.jpg",
+    codeSnippet: {
+      filename: "app/Http/Controllers/VitrineController.php",
+      badge: "Laravel • React (Inertia)",
+      lines: [
+        { text: "public function index(Request $request) {", color: "text-purple-400" },
+        { text: "  return Inertia::render('Client/Vitrine', [", color: "text-blue-400" },
+        { text: "    'produits' => Product::active()->get(),", color: "text-emerald-400" },
+        { text: "    'cartCount' => $this->cart->count(),", color: "text-amber-300" },
+        { text: "    'locale' => app()->getLocale()", color: "text-slate-300" },
+        { text: "  ]);", color: "text-blue-400" },
+        { text: "}", color: "text-purple-400" }
+      ]
+    },
+    stats: [
+      { label: "Architecture", value: "Laravel & React" },
+      { label: "Deployment", value: "Railway Cloud" }
+    ]
   }
 ];
 
@@ -170,7 +207,7 @@ function TiltCard({ project, onOpenDetails }: { project: Project; onOpenDetails:
             alt={project.title}
             fill
             className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
 
           {/* Vignette / Ambient Overlays */}
@@ -322,7 +359,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="py-28 px-4 relative scroll-mt-24">
-      <div className="max-w-5xl mx-auto relative z-10">
+      <div className="max-w-6xl mx-auto relative z-10">
         
         {/* Section Heading */}
         <div className="flex flex-col items-center mb-12 text-center">
@@ -358,7 +395,13 @@ export default function Projects() {
         {/* 3D Tilt Cards Grid (Equal Heights & Perfectly Balanced Grid) */}
         <motion.div
           layout
-          className="grid md:grid-cols-2 gap-8 items-stretch perspective-1000"
+          className={`grid gap-7 items-stretch perspective-1000 ${
+            filteredProjects.length === 1
+              ? "grid-cols-1 max-w-lg mx-auto"
+              : filteredProjects.length === 2
+              ? "md:grid-cols-2 max-w-5xl mx-auto"
+              : "md:grid-cols-2 lg:grid-cols-3"
+          }`}
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
