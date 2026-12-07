@@ -37,7 +37,7 @@ export default function ScrollToTop() {
           transition={{ duration: 0.3 }}
           onClick={scrollToTop}
           aria-label="Scroll back to top"
-          className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 hover:border-accent-purple text-slate-300 hover:text-white shadow-2xl backdrop-blur-md transition-all duration-300 group focus:outline-none focus:ring-2 focus:ring-accent-purple"
+          className="fixed bottom-6 end-6 z-40 p-3 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 hover:border-accent-purple text-slate-300 hover:text-white shadow-2xl backdrop-blur-md transition-all duration-300 group focus:outline-none focus:ring-2 focus:ring-accent-purple"
         >
           <ArrowUp className="w-5 h-5 group-hover:-translate-y-0.5 transition-transform text-accent-blue" />
         </motion.button>

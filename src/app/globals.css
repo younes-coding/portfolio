@@ -47,6 +47,17 @@ body {
   selection-color: #FFFFFF;
 }
 
+html[dir="rtl"] body {
+  font-family: "Cairo", "Tajawal", var(--font-geist-sans), sans-serif;
+}
+
+html[dir="rtl"] .tracking-wide,
+html[dir="rtl"] .tracking-wider,
+html[dir="rtl"] .tracking-widest,
+html[dir="rtl"] [class*="tracking-["] {
+  letter-spacing: 0;
+}
+
 ::selection {
   background-color: #7C3AED;
   color: #FFFFFF;
@@ -212,7 +223,7 @@ body {
 }
 
 .cursor-blink {
-  border-right: 2px solid #38BDF8;
+  border-inline-end: 2px solid #38BDF8;
   animation: blink 0.75s step-end infinite;
 }
 

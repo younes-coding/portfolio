@@ -3,13 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ChevronDown, Code, Copy, Check, Terminal, ArrowRight, Sparkles, Layers, ShieldCheck } from "lucide-react";
-
-const TERMINAL_COMMANDS = [
-  { cmd: "dev.getStatus()", output: "🟢 Ready to engineer high-impact production web applications." },
-  { cmd: "dev.getTechStack()", output: "⚡ Laravel • Next.js • React • Node.js • TypeScript • MySQL • Tailwind CSS" },
-  { cmd: "dev.getPhilosophy()", output: "🎯 Clean modular code, zero latency, and state-of-the-art UX." }
-];
+import { ChevronDown, Code, Copy, Check, Terminal, ArrowRight, Sparkles, ShieldCheck } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const TECH_BADGES = [
   "Laravel 11",
@@ -27,15 +22,19 @@ const TECH_BADGES = [
 ];
 
 export default function Hero() {
+  const { lang, t } = useLanguage();
   const [activeCommandIdx, setActiveCommandIdx] = useState(0);
   const [typedText, setTypedText] = useState("");
   const [copied, setCopied] = useState(false);
 
+  const terminalCommands = t.hero.terminalCommands;
+
   // Command typing loop
   useEffect(() => {
     let currentIdx = 0;
-    const current = TERMINAL_COMMANDS[activeCommandIdx];
+    const current = terminalCommands[activeCommandIdx % terminalCommands.length];
     const fullText = current.output;
+    let switchTimeout: ReturnType<typeof setTimeout> | undefined;
 
     const interval = setInterval(() => {
       setTypedText(fullText.substring(0, currentIdx));
@@ -43,15 +42,17 @@ export default function Hero() {
 
       if (currentIdx > fullText.length) {
         clearInterval(interval);
-        const switchTimeout = setTimeout(() => {
-          setActiveCommandIdx((prev) => (prev + 1) % TERMINAL_COMMANDS.length);
+        switchTimeout = setTimeout(() => {
+          setActiveCommandIdx((prev) => (prev + 1) % terminalCommands.length);
         }, 3200);
-        return () => clearTimeout(switchTimeout);
       }
     }, 40);
 
-    return () => clearInterval(interval);
-  }, [activeCommandIdx]);
+    return () => {
+      clearInterval(interval);
+      if (switchTimeout) clearTimeout(switchTimeout);
+    };
+  }, [activeCommandIdx, lang, terminalCommands]);
 
   const scrollToSection = (id: string) => {
     const target = document.getElementById(id.replace("#", ""));
@@ -83,7 +84,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left Column: Text, Title, Description & Action Controls */}
-          <div className="lg:col-span-7 min-w-0 flex flex-col text-left space-y-5 sm:space-y-6">
+          <div className="lg:col-span-7 min-w-0 flex flex-col text-start space-y-5 sm:space-y-6">
             
             {/* Live Availability Pill */}
             <motion.div
@@ -97,7 +98,7 @@ export default function Hero() {
                 <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-emerald-500" />
               </span>
               <span className="text-slate-200 font-semibold tracking-wide truncate">
-                AVAILABLE FOR CONTRACTS & NEW PROJECTS
+                {t.hero.availability}
               </span>
             </motion.div>
 
@@ -107,9 +108,9 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.1 }}
-                className="text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] text-white break-words"
+                className="text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.12] text-white break-words"
               >
-                YOUNES BOUNOUA
+                {t.hero.name}
               </motion.h1>
 
               <motion.div
@@ -118,7 +119,7 @@ export default function Hero() {
                 transition={{ duration: 0.45, delay: 0.15 }}
                 className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-accent-purple via-accent-blue to-accent-purple bg-clip-text text-transparent text-glow-purple"
               >
-                FULL STACK ARCHITECT
+                {t.hero.role}
               </motion.div>
             </div>
 
@@ -129,9 +130,10 @@ export default function Hero() {
               transition={{ duration: 0.45, delay: 0.2 }}
               className="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed font-normal max-w-2xl"
             >
-              Engineering high-performance enterprise systems, custom backend architectures with{" "}
-              <strong className="text-white font-semibold">Laravel & Node.js</strong>, and immersive interactive frontends with{" "}
-              <strong className="text-white font-semibold">React, Next.js & TypeScript</strong>.
+              {t.hero.descriptionPrefix}{" "}
+              <strong className="text-white font-semibold" dir="ltr">Laravel &amp; Node.js</strong>,{" "}
+              {t.hero.descriptionMid}{" "}
+              <strong className="text-white font-semibold" dir="ltr">React, Next.js &amp; TypeScript</strong>.
             </motion.p>
 
             {/* Terminal Glass Console Box */}
@@ -139,19 +141,19 @@ export default function Hero() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.25 }}
-              className="glass-panel rounded-2xl p-3.5 sm:p-5 border border-slate-800 text-left font-mono shadow-2xl relative overflow-hidden group max-w-2xl"
+              className="glass-panel rounded-2xl p-3.5 sm:p-5 border border-slate-800 text-start font-mono shadow-2xl relative overflow-hidden group max-w-2xl"
             >
               <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-accent-purple/40 to-transparent" />
               
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-850 pb-2.5 sm:pb-3 mb-2.5 sm:mb-3">
+              <div dir="ltr" className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-850 pb-2.5 sm:pb-3 mb-2.5 sm:mb-3">
                 <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                   <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-500/80 shrink-0" />
                   <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-yellow-500/80 shrink-0" />
                   <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-500/80 shrink-0" />
-                  <span className="text-[10px] sm:text-[11px] text-slate-400 ml-1 sm:ml-2 font-mono truncate">system.console ~ younes.dev</span>
+                  <span className="text-[10px] sm:text-[11px] text-slate-400 ms-1 sm:ms-2 font-mono truncate">system.console ~ younes.dev</span>
                 </div>
                 <div className="text-[9px] sm:text-[10px] text-accent-blue font-mono px-2 py-0.5 rounded bg-accent-blue/10 border border-accent-blue/20 shrink-0">
-                  {TERMINAL_COMMANDS[activeCommandIdx].cmd}
+                  {terminalCommands[activeCommandIdx % terminalCommands.length].cmd}
                 </div>
               </div>
               
@@ -178,7 +180,7 @@ export default function Hero() {
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-accent-purple via-[#6D28D9] to-accent-blue opacity-95 group-hover:scale-105 transition-transform duration-300 pointer-events-none" />
                 <span className="relative z-10 flex items-center justify-center gap-2">
-                  <Code className="w-4 h-4" /> Explore Projects <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  <Code className="w-4 h-4" /> {t.hero.exploreProjects} <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" />
                 </span>
               </button>
 
@@ -187,25 +189,25 @@ export default function Hero() {
                 onClick={() => scrollToSection("contact")}
                 className="px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-bold text-slate-200 glass-panel border border-slate-700/80 hover:border-accent-blue hover:text-white transition-all duration-300 active:scale-95 flex items-center justify-center gap-2 text-center"
               >
-                <span>Get In Touch</span>
+                <span>{t.hero.getInTouch}</span>
               </button>
 
               {/* Quick Copy Email Button */}
               <button
                 onClick={handleCopyEmail}
                 className="px-4 py-3.5 rounded-full text-xs font-mono font-medium text-slate-300 bg-slate-900/70 border border-slate-800 hover:border-slate-700 hover:text-white transition-all flex items-center justify-center gap-2 active:scale-95 relative"
-                title="Copy email to clipboard"
+                title={t.hero.copyEmail}
               >
                 {copied ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="text-emerald-400 font-semibold">Copied!</span>
+                    <span className="text-emerald-400 font-semibold">{t.hero.copied}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5 text-accent-blue" />
-                    <span className="hidden sm:inline">bounouayounes560@gmail.com</span>
-                    <span className="sm:hidden">Copy Email</span>
+                    <span className="hidden sm:inline" dir="ltr">bounouayounes560@gmail.com</span>
+                    <span className="sm:hidden">{t.hero.copyEmail}</span>
                   </>
                 )}
               </button>
@@ -232,7 +234,7 @@ export default function Hero() {
                 <div className="relative w-full h-full rounded-full overflow-hidden bg-slate-950 border-2 border-accent-purple/40">
                   <Image
                     src="/profile.jpg"
-                    alt="Younes Bounoua — Full Stack Architect"
+                    alt={t.hero.name}
                     fill
                     priority
                     sizes="(max-width: 640px) 224px, (max-width: 768px) 288px, 320px"
@@ -243,48 +245,48 @@ export default function Hero() {
                 </div>
               </div>
 
-              {/* Floating Cyber Badge 1: Top Left */}
+              {/* Floating Cyber Badge 1: Top Start */}
               <motion.div
                 initial={{ opacity: 0, x: -12 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.45, delay: 0.25 }}
-                className="absolute -top-2 left-0 sm:-left-6 glass-panel px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl border border-accent-purple/40 shadow-xl flex items-center gap-2 backdrop-blur-xl"
+                className="absolute -top-2 start-0 sm:-start-6 glass-panel px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl border border-accent-purple/40 shadow-xl flex items-center gap-2 backdrop-blur-xl"
               >
                 <div className="p-1 sm:p-1.5 rounded-lg bg-accent-purple/20 text-accent-purple">
                   <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </div>
-                <div className="text-left">
-                  <div className="text-[8px] sm:text-[9px] font-mono text-slate-400 tracking-wider uppercase">ROLE</div>
-                  <div className="text-[11px] sm:text-xs font-bold text-white font-mono">Full Stack Developer</div>
+                <div className="text-start">
+                  <div className="text-[8px] sm:text-[9px] font-mono text-slate-400 tracking-wider uppercase">{t.hero.badgeRoleLabel}</div>
+                  <div className="text-[11px] sm:text-xs font-bold text-white font-mono">{t.hero.badgeRoleValue}</div>
                 </div>
               </motion.div>
 
-              {/* Floating Cyber Badge 2: Bottom Right */}
+              {/* Floating Cyber Badge 2: Bottom End */}
               <motion.div
                 initial={{ opacity: 0, x: 12 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.45, delay: 0.3 }}
-                className="absolute -bottom-2 right-0 sm:-right-4 glass-panel px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl border border-emerald-500/40 shadow-xl flex items-center gap-2 backdrop-blur-xl"
+                className="absolute -bottom-2 end-0 sm:-end-4 glass-panel px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl border border-emerald-500/40 shadow-xl flex items-center gap-2 backdrop-blur-xl"
               >
                 <span className="relative flex h-2.5 w-2.5 sm:h-3 sm:w-3">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 bg-emerald-500" />
                 </span>
-                <div className="text-left">
-                  <div className="text-[8px] sm:text-[9px] font-mono text-slate-400 tracking-wider uppercase">STATUS</div>
-                  <div className="text-[11px] sm:text-xs font-bold text-emerald-400 font-mono">Ready to Deploy</div>
+                <div className="text-start">
+                  <div className="text-[8px] sm:text-[9px] font-mono text-slate-400 tracking-wider uppercase">{t.hero.badgeStatusLabel}</div>
+                  <div className="text-[11px] sm:text-xs font-bold text-emerald-400 font-mono">{t.hero.badgeStatusValue}</div>
                 </div>
               </motion.div>
 
-              {/* Floating Cyber Badge 3: Bottom Left */}
+              {/* Floating Cyber Badge 3: Bottom Start */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.35 }}
-                className="absolute bottom-6 -left-4 sm:-left-8 glass-panel px-3 py-1.5 rounded-xl border border-accent-blue/40 shadow-lg hidden sm:flex items-center gap-2 backdrop-blur-xl"
+                className="absolute bottom-6 -start-4 sm:-start-8 glass-panel px-3 py-1.5 rounded-xl border border-accent-blue/40 shadow-lg hidden sm:flex items-center gap-2 backdrop-blur-xl"
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-accent-blue" />
-                <span className="text-[10px] font-mono font-bold text-slate-200">Laravel & Next.js Pro</span>
+                <span className="text-[10px] font-mono font-bold text-slate-200">{t.hero.badgePro}</span>
               </motion.div>
 
             </motion.div>
@@ -299,11 +301,11 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.35 }}
           className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-slate-900/80 max-w-7xl mx-auto overflow-hidden relative"
         >
-          <span className="text-[10px] font-mono tracking-[0.25em] text-slate-500 uppercase block mb-3 sm:mb-4 text-center sm:text-left">
-            FEATURED CORE CAPABILITIES
+          <span className="text-[10px] font-mono tracking-[0.25em] text-slate-500 uppercase block mb-3 sm:mb-4 text-center sm:text-start">
+            {t.hero.capabilitiesLabel}
           </span>
 
-          <div className="flex flex-wrap justify-center sm:justify-start gap-2 sm:gap-2.5">
+          <div className="flex flex-wrap justify-center sm:justify-start gap-2 sm:gap-2.5" dir="ltr">
             {TECH_BADGES.map((badge, idx) => (
               <span
                 key={idx}
@@ -334,7 +336,7 @@ export default function Hero() {
         onClick={() => scrollToSection("about")}
         className="mt-8 sm:mt-12 flex flex-col items-center gap-1.5 cursor-pointer z-10 text-slate-500 hover:text-white focus:outline-none focus:text-white transition-colors"
       >
-        <span className="text-[10px] font-mono tracking-widest uppercase">system.scroll</span>
+        <span className="text-[10px] font-mono tracking-widest uppercase">{t.hero.scrollLabel}</span>
         <motion.div
           animate={{ y: [0, 6, 0] }}
           transition={{ repeat: Infinity, duration: 1.6 }}

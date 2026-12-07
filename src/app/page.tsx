@@ -17,10 +17,11 @@ import Services from "@/components/Services";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 export default function Home() {
   return (
-    <>
+    <LanguageProvider>
       {/* 1. Fast Boot Overlay (Non-blocking: content mounts immediately underneath) */}
       <LoadingScreen />
 
@@ -76,6 +77,6 @@ export default function Home() {
         {/* Scroll to Top Trigger */}
         <ScrollToTop />
       </div>
-    </>
+    </LanguageProvider>
   );
 }

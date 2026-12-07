@@ -3,149 +3,75 @@
 import { useState, useRef, useMemo, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
-import { ExternalLink, ShieldCheck, Calendar, X, Cpu, Layers, CheckCircle2, ArrowUpRight, Sparkles, Terminal, Code2, Database, Layout } from "lucide-react";
+import { ExternalLink, ShieldCheck, X, Cpu, ArrowUpRight, Sparkles, Code2 } from "lucide-react";
 import { Github } from "@/components/BrandIcons";
+import { useLanguage } from "@/context/LanguageContext";
 
 export interface Project {
   id: number;
   title: string;
   subtitle: string;
   category: "Full Stack" | "Next.js & React";
-  tagline: string;
+  categoryLabel: string;
   desc: string;
   techs: string[];
-  features: string[];
+  features: readonly string[];
   github: string;
   link: string;
   accent: string;
   glowColor: string;
   image: string;
-  codeSnippet: {
-    filename: string;
-    badge: string;
-    lines: { text: string; color: string }[];
-  };
-  stats: { label: string; value: string }[];
+  badge: string;
+  stats: readonly { label: string; value: string }[];
 }
 
-export const PROJECTS_DATA: Project[] = [
+const PROJECTS_META = [
   {
     id: 1,
-    title: "Affrah DZ — Luxury Wedding Rentals",
-    subtitle: "Full Stack E-Commerce & Smart Reservation Platform",
-    category: "Full Stack",
-    tagline: "Comprehensive digital rental ecosystem with client portal and intelligent admin console",
-    desc: "A full-featured web platform engineered for luxury wedding and event rentals. Features an interactive product catalog, instant booking system, dedicated client portals, and a robust administrative control center for inventory, order orchestration, and client management.",
+    category: "Full Stack" as const,
     techs: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3", "REST APIs"],
-    features: [
-      "Interactive Catalog: Real-time equipment browsing with dynamic reservation pipeline.",
-      "Client Management Portal: Secure account dashboard for tracking booking histories and invoices.",
-      "Intelligent Admin Suite: Full-scale inventory control, order dispatching, and analytics.",
-      "High-Performance Architecture: Modular PHP MVC backend with structured MySQL schemas."
-    ],
     github: "https://github.com/younes-coding",
     link: "https://affrah-dz.infinityfreeapp.com/",
     accent: "from-amber-500/20 via-yellow-600/10 to-transparent",
     glowColor: "rgba(245, 158, 11, 0.25)",
     image: "/projects/affrah_dz.jpg",
-    codeSnippet: {
-      filename: "affrah-core/RentalEngine.php",
-      badge: "PHP 8.2 • MySQL DB",
-      lines: [
-        { text: "namespace App\\Rentals\\Services;", color: "text-purple-400" },
-        { text: "class BookingController extends Controller {", color: "text-amber-300" },
-        { text: "  public function reserve(Request $req) {", color: "text-slate-300" },
-        { text: "    $item = Equipment::find($req->id);", color: "text-emerald-400" },
-        { text: "    return $this->dispatchBooking($item);", color: "text-blue-400" },
-        { text: "  }", color: "text-slate-400" },
-        { text: "}", color: "text-amber-300" }
-      ]
-    },
-    stats: [
-      { label: "Architecture", value: "PHP & MySQL" },
-      { label: "Live Status", value: "Production Ready" }
-    ]
+    badge: "PHP 8.2 • MySQL DB",
   },
   {
     id: 2,
-    title: "YOUNES SARTORIAL — Luxury Bespoke Menswear",
-    subtitle: "Full Stack Next.js 15 & React 19 Old Money Tailoring Experience",
-    category: "Full Stack",
-    tagline: "Heritage classic menswear featuring custom fitting appointments & bespoke configurator",
-    desc: "An ultra-premium digital boutique and bespoke tailoring platform designed for luxury menswear. Enables clientele to explore curated tailoring collections, schedule private measurement appointments, and interact with a high-performance modern web ecosystem.",
+    category: "Full Stack" as const,
     techs: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    features: [
-      "Bespoke Tailoring Catalog: High-definition curated menswear exhibits with responsive animations.",
-      "Private Fitting Booking: Real-time VIP consultation scheduling and measurement manager.",
-      "Administrative Control Hub: Centralized order lifecycle and client inquiry oversight.",
-      "Cutting-Edge Stack: Built with Next.js 15 Edge rendering, TypeScript, and Framer Motion."
-    ],
     github: "https://github.com/younes-coding",
     link: "https://younes-sartorial.vercel.app/",
     accent: "from-accent-blue/20 via-accent-purple/10 to-transparent",
     glowColor: "rgba(56, 189, 248, 0.25)",
     image: "/projects/younes_sartorial.jpg",
-    codeSnippet: {
-      filename: "sartorial-app/bespoke-configurator.tsx",
-      badge: "Next.js 15 • React 19",
-      lines: [
-        { text: "export default function BespokeTailor() {", color: "text-accent-blue" },
-        { text: "  const [suit, setSuit] = useState<SuitConfig>();", color: "text-purple-300" },
-        { text: "  const scheduleFitting = async (client) => {", color: "text-emerald-400" },
-        { text: "    await api.v1.bookSession({ client, suit });", color: "text-amber-300" },
-        { text: "    toast.success('VIP Fitting Confirmed');", color: "text-blue-300" },
-        { text: "  };", color: "text-slate-400" },
-        { text: "}", color: "text-accent-blue" }
-      ]
-    },
-    stats: [
-      { label: "Architecture", value: "Full Stack Next.js" },
-      { label: "Deployment", value: "Vercel Edge" }
-    ]
+    badge: "Next.js 15 • React 19",
   },
   {
     id: 3,
-    title: "Boutique en Ligne — Premium E-Commerce Platform",
-    subtitle: "Full Stack Laravel & React (Inertia.js) Storefront & Dashboard",
-    category: "Full Stack",
-    tagline: "Bilingual FR/AR e-commerce platform with 69-wilaya delivery & admin dashboard",
-    desc: "A full-featured bilingual (French & Arabic) e-commerce platform engineered with Laravel, Inertia.js, and React. Enables seamless 30-second cash-on-delivery ordering across all 69 Algerian wilayas, alongside a dedicated Tableau de Bord for real-time product, stock, and order management.",
+    category: "Full Stack" as const,
     techs: ["Laravel", "PHP 8.2", "React", "Inertia.js", "MySQL", "Railway"],
-    features: [
-      "Bilingual Storefront (FR / AR): Instant French and Arabic language switching with Cairo & Inter typography.",
-      "Express 69-Wilaya Checkout: Streamlined 30-second cash-on-delivery order workflow with live cart management.",
-      "Admin Tableau de Bord: Dedicated management panel for catalog orchestration, stock tracking, and orders.",
-      "Modern Full Stack Bridge: Built on PHP 8.2 & Laravel backend seamlessly paired with Inertia.js, React, and Vite."
-    ],
     github: "https://github.com/younes-coding",
     link: "https://boutique-production-63cc6554.up.railway.app/",
     accent: "from-blue-500/20 via-cyan-500/10 to-transparent",
     glowColor: "rgba(59, 130, 246, 0.28)",
     image: "/projects/boutique_ecommerce.jpg",
-    codeSnippet: {
-      filename: "app/Http/Controllers/VitrineController.php",
-      badge: "Laravel • React (Inertia)",
-      lines: [
-        { text: "public function index(Request $request) {", color: "text-purple-400" },
-        { text: "  return Inertia::render('Client/Vitrine', [", color: "text-blue-400" },
-        { text: "    'produits' => Product::active()->get(),", color: "text-emerald-400" },
-        { text: "    'cartCount' => $this->cart->count(),", color: "text-amber-300" },
-        { text: "    'locale' => app()->getLocale()", color: "text-slate-300" },
-        { text: "  ]);", color: "text-blue-400" },
-        { text: "}", color: "text-purple-400" }
-      ]
-    },
-    stats: [
-      { label: "Architecture", value: "Laravel & React" },
-      { label: "Deployment", value: "Railway Cloud" }
-    ]
+    badge: "Laravel • React (Inertia)",
   }
 ];
 
 const CATEGORIES = ["All", "Full Stack", "Next.js & React"] as const;
 
 // Interactive Cyber Project Card with Prominent Text Banner
-function TiltCard({ project, onOpenDetails }: { project: Project; onOpenDetails: () => void }) {
+function TiltCard({
+  project,
+  onOpenDetails,
+}: {
+  project: Project;
+  onOpenDetails: () => void;
+}) {
+  const { t } = useLanguage();
   const cardRef = useRef<HTMLDivElement>(null);
   
   const x = useMotionValue(0);
@@ -179,7 +105,7 @@ function TiltCard({ project, onOpenDetails }: { project: Project; onOpenDetails:
       style={{ rotateX, rotateY }}
       tabIndex={0}
       role="button"
-      aria-label={`View details for ${project.title}`}
+      aria-label={`${t.projects.viewArchitecture}: ${project.title}`}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -213,7 +139,7 @@ function TiltCard({ project, onOpenDetails }: { project: Project; onOpenDetails:
           {/* Vignette / Ambient Overlays */}
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-slate-950/40 pointer-events-none" />
           <div
-            className="hidden md:block absolute -right-10 -bottom-10 w-40 h-40 rounded-full blur-3xl opacity-30 pointer-events-none"
+            className="hidden md:block absolute -end-10 -bottom-10 w-40 h-40 rounded-full blur-3xl opacity-30 pointer-events-none"
             style={{ background: project.glowColor }}
           />
 
@@ -221,21 +147,21 @@ function TiltCard({ project, onOpenDetails }: { project: Project; onOpenDetails:
           <div className="flex items-center justify-between relative z-10 p-2.5 sm:p-4 pointer-events-none gap-2">
             <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-slate-950/85 border border-slate-800 text-[9px] sm:text-[10px] font-mono text-slate-300 shadow-md">
               <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>LIVE PRODUCTION</span>
+              <span>{t.projects.liveBadge}</span>
             </div>
             <span className="text-[9px] sm:text-[10px] font-mono text-slate-300 bg-slate-950/85 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-slate-800 shadow-md">
-              {project.category}
+              {project.categoryLabel}
             </span>
           </div>
 
           {/* Bottom Bar: Tech Stack Route & Project ID */}
           <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono text-slate-300 border-t border-slate-800/80 bg-slate-950/90 px-3 sm:px-3.5 py-2 sm:py-2.5 relative z-10 pointer-events-none">
-            <div className="flex items-center gap-1.5 min-w-0">
+            <div className="flex items-center gap-1.5 min-w-0" dir="ltr">
               <Code2 className="w-3.5 h-3.5 text-accent-purple shrink-0" />
-              <span className="font-semibold truncate text-slate-200">{project.codeSnippet.badge}</span>
+              <span className="font-semibold truncate text-slate-200">{project.badge}</span>
             </div>
             <span className="text-accent-blue font-bold text-[9px] sm:text-[10px] uppercase tracking-wider flex items-center gap-1 shrink-0">
-              PROJECT 0{project.id}
+              {t.projects.projectPrefix} 0{project.id}
               <Sparkles className="w-3 h-3 text-accent-purple" />
             </span>
           </div>
@@ -248,14 +174,14 @@ function TiltCard({ project, onOpenDetails }: { project: Project; onOpenDetails:
           </h3>
         </div>
 
-        {/* English Subtitle */}
+        {/* Subtitle */}
         <div className="min-h-[1.25rem] mb-2.5 sm:mb-3 flex items-center min-w-0 w-full">
           <span className="text-[11px] sm:text-xs font-mono text-accent-purple font-semibold line-clamp-2 leading-snug">
             {project.subtitle}
           </span>
         </div>
 
-        {/* English Description Preview */}
+        {/* Description Preview */}
         <div className="min-h-[3.5rem] sm:min-h-[4.25rem] mb-4 flex items-start min-w-0 w-full">
           <p className="text-slate-350 text-xs sm:text-sm leading-relaxed line-clamp-3 font-normal break-words">
             {project.desc}
@@ -263,7 +189,7 @@ function TiltCard({ project, onOpenDetails }: { project: Project; onOpenDetails:
         </div>
 
         {/* Tech Badges (Consistent height zone) */}
-        <div className="min-h-[4rem] flex flex-wrap content-start gap-1.5 mb-2 min-w-0 w-full">
+        <div className="min-h-[4rem] flex flex-wrap content-start gap-1.5 mb-2 min-w-0 w-full" dir="ltr">
           {project.techs.map((tech, idx) => (
             <span key={idx} className="px-2 sm:px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-850 text-[10px] sm:text-[11px] font-mono text-slate-300">
               {tech}
@@ -288,7 +214,7 @@ function TiltCard({ project, onOpenDetails }: { project: Project; onOpenDetails:
         {/* Action Row */}
         <div className="flex flex-wrap sm:flex-nowrap items-center justify-between pt-1 gap-2.5">
           <button className="text-xs font-semibold uppercase tracking-wider text-accent-blue group-hover:text-white transition-colors flex items-center gap-1.5 font-mono">
-            <Cpu className="w-3.5 h-3.5" /> View Architecture <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <Cpu className="w-3.5 h-3.5 shrink-0" /> {t.projects.viewArchitecture} <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </button>
 
           <div className="flex gap-2">
@@ -299,9 +225,9 @@ function TiltCard({ project, onOpenDetails }: { project: Project; onOpenDetails:
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
                 className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-accent-blue text-accent-blue hover:text-white transition-all shadow-md flex items-center gap-1.5 text-xs font-mono font-medium"
-                title="Visit Live Website"
+                title={t.projects.visitWebsite}
               >
-                <span>Visit Live</span>
+                <span>{t.projects.visitLive}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             )}
@@ -311,7 +237,7 @@ function TiltCard({ project, onOpenDetails }: { project: Project; onOpenDetails:
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-accent-purple text-slate-300 hover:text-white transition-all shadow-md"
-              title="View Source Code"
+              title={t.projects.source}
             >
               <Github className="w-4 h-4" />
             </a>
@@ -323,28 +249,49 @@ function TiltCard({ project, onOpenDetails }: { project: Project; onOpenDetails:
 }
 
 export default function Projects() {
+  const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<typeof CATEGORIES[number]>("All");
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<number | null>(null);
+
+  const projectsList = useMemo<Project[]>(() => {
+    return PROJECTS_META.map((meta) => {
+      const translated = t.projects.items.find((item) => item.id === meta.id) || t.projects.items[0];
+      return {
+        ...meta,
+        title: translated.title,
+        subtitle: translated.subtitle,
+        categoryLabel: translated.categoryLabel,
+        desc: translated.desc,
+        features: translated.features,
+        stats: translated.stats,
+      };
+    });
+  }, [t]);
+
+  const selectedProject = useMemo(
+    () => projectsList.find((p) => p.id === selectedProjectId) ?? null,
+    [projectsList, selectedProjectId]
+  );
 
   const filteredProjects = useMemo(() => {
-    if (selectedCategory === "All") return PROJECTS_DATA;
+    if (selectedCategory === "All") return projectsList;
     if (selectedCategory === "Next.js & React") {
-      return PROJECTS_DATA.filter((p) => 
+      return projectsList.filter((p) => 
         p.category === "Next.js & React" || 
-        p.techs.some((t) => t.toLowerCase().includes("next") || t.toLowerCase().includes("react"))
+        p.techs.some((tech) => tech.toLowerCase().includes("next") || tech.toLowerCase().includes("react"))
       );
     }
-    return PROJECTS_DATA.filter((p) => p.category === selectedCategory);
-  }, [selectedCategory]);
+    return projectsList.filter((p) => p.category === selectedCategory);
+  }, [selectedCategory, projectsList]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setSelectedProject(null);
+        setSelectedProjectId(null);
       }
     };
 
-    if (selectedProject) {
+    if (selectedProjectId !== null) {
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", handleKeyDown);
     } else {
@@ -355,7 +302,7 @@ export default function Projects() {
       document.body.style.overflow = "unset";
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [selectedProject]);
+  }, [selectedProjectId]);
 
   return (
     <section id="projects" className="py-16 sm:py-24 lg:py-28 px-4 relative scroll-mt-24">
@@ -364,10 +311,10 @@ export default function Projects() {
         {/* Section Heading */}
         <div className="flex flex-col items-center mb-8 sm:mb-12 text-center">
           <span className="text-xs font-mono tracking-[0.3em] text-accent-blue uppercase mb-2">
-            03 // EXHIBITS
+            {t.projects.eyebrow}
           </span>
           <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight uppercase">
-            FEATURED <span className="text-accent-purple">PROJECTS</span>
+            {t.projects.headingPre} <span className="text-accent-purple">{t.projects.headingAccent}</span>
           </h2>
           <div className="h-[1px] w-24 bg-gradient-to-r from-accent-purple to-accent-blue mt-4" />
         </div>
@@ -386,7 +333,7 @@ export default function Projects() {
                     : "bg-slate-900/50 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
                 }`}
               >
-                {cat}
+                {t.projects.categories[cat]}
               </button>
             );
           })}
@@ -416,14 +363,14 @@ export default function Projects() {
               >
                 <TiltCard
                   project={project}
-                  onOpenDetails={() => setSelectedProject(project)}
+                  onOpenDetails={() => setSelectedProjectId(project.id)}
                 />
               </motion.div>
             ))}
           </AnimatePresence>
         </motion.div>
 
-        {/* High-End Specifications Modal Overlay (Architecture Blueprint - English & No Images) */}
+        {/* High-End Specifications Modal Overlay */}
         <AnimatePresence>
           {selectedProject && (
             <motion.div
@@ -431,7 +378,7 @@ export default function Projects() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-xl overflow-y-auto"
-              onClick={() => setSelectedProject(null)}
+              onClick={() => setSelectedProjectId(null)}
             >
               <motion.div
                 initial={{ opacity: 0, scale: 0.95, y: 16 }}
@@ -443,23 +390,23 @@ export default function Projects() {
               >
                 {/* Accent glow corner */}
                 <div
-                  className="hidden sm:block absolute top-0 right-0 w-48 h-48 opacity-25 blur-3xl pointer-events-none rounded-full"
+                  className="hidden sm:block absolute top-0 end-0 w-48 h-48 opacity-25 blur-3xl pointer-events-none rounded-full"
                   style={{ background: selectedProject.glowColor }}
                 />
 
                 {/* Close Button */}
                 <button
-                  onClick={() => setSelectedProject(null)}
-                  className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full border border-slate-750 hover:border-accent-purple hover:text-white text-slate-400 transition-all bg-slate-900/80 z-20"
+                  onClick={() => setSelectedProjectId(null)}
+                  className="absolute top-4 end-4 sm:top-5 sm:end-5 p-2 rounded-full border border-slate-750 hover:border-accent-purple hover:text-white text-slate-400 transition-all bg-slate-900/80 z-20"
                   aria-label="Close modal"
                 >
                   <X className="w-4 h-4" />
                 </button>
 
                 {/* Modal Header */}
-                <div className="pr-10">
+                <div className="pe-10">
                   <span className="text-[10px] font-mono text-accent-blue tracking-widest uppercase block mb-1 font-semibold">
-                    PROJECT 0{selectedProject.id} // {selectedProject.category}
+                    {t.projects.projectPrefix} 0{selectedProject.id} // {selectedProject.categoryLabel}
                   </span>
                   <h3 className="text-xl sm:text-3xl font-extrabold text-white leading-snug">
                     {selectedProject.title}
@@ -482,18 +429,18 @@ export default function Projects() {
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between z-10">
                     <div className="px-3 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-slate-800 text-[11px] font-mono text-slate-300 flex items-center gap-2 shadow-md">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                      <span>Live Production Exhibit</span>
+                      <span>{t.projects.modalLiveExhibit}</span>
                     </div>
                     <span className="px-3 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-slate-800 text-[11px] font-mono text-accent-blue font-bold shadow-md">
-                      PROJECT 0{selectedProject.id}
+                      {t.projects.projectPrefix} 0{selectedProject.id}
                     </span>
                   </div>
                 </div>
 
-                {/* Detailed Narrative in English */}
+                {/* Detailed Narrative */}
                 <div className="space-y-2">
                   <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest block font-semibold">
-                    ARCHITECTURE & SYSTEM SUMMARY
+                    {t.projects.modalSummaryTitle}
                   </span>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
                     {selectedProject.desc}
@@ -503,7 +450,7 @@ export default function Projects() {
                 {/* Core Architecture Features */}
                 <div className="space-y-3">
                   <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest block font-semibold">
-                    KEY SYSTEM CAPABILITIES
+                    {t.projects.modalCapabilitiesTitle}
                   </span>
                   <ul className="space-y-2.5">
                     {selectedProject.features.map((feature, idx) => (
@@ -517,7 +464,7 @@ export default function Projects() {
 
                 {/* Footer specs details & Buttons */}
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pt-5 border-t border-slate-850 gap-4">
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-1.5" dir="ltr">
                     {selectedProject.techs.map((tech, idx) => (
                       <span key={idx} className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-850 text-[10px] font-mono text-slate-300">
                         {tech}
@@ -533,7 +480,7 @@ export default function Projects() {
                         rel="noopener noreferrer"
                         className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-accent-purple to-accent-blue text-xs font-bold text-white flex items-center justify-center gap-2 hover:brightness-110 shadow-lg transition-all"
                       >
-                        <ExternalLink className="w-4 h-4" /> Visit Website
+                        <ExternalLink className="w-4 h-4" /> {t.projects.visitWebsite}
                       </a>
                     )}
                     <a
@@ -542,7 +489,7 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-750 text-xs font-semibold text-white flex items-center justify-center gap-2 hover:border-accent-purple transition-all"
                     >
-                      <Github className="w-4 h-4" /> Source
+                      <Github className="w-4 h-4" /> {t.projects.source}
                     </a>
                   </div>
                 </div>
