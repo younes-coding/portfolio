@@ -92,11 +92,11 @@ export default function Navbar() {
   return (
     <>
       <motion.header
-        initial={{ y: -50, opacity: 0 }}
+        initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.8 }}
-        className={`fixed top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-6xl rounded-full z-50 transition-all duration-300 ${
-          isScrolled ? "glass-nav bg-[#050816]/85 backdrop-blur-xl border border-white/10 shadow-2xl py-3 px-6" : "bg-[#050816]/40 backdrop-blur-md border border-white/5 py-4 px-5"
+        transition={{ duration: 0.35 }}
+        className={`fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 w-[94%] sm:w-[92%] max-w-6xl rounded-full z-50 transition-all duration-300 ${
+          isScrolled ? "glass-nav bg-[#050816]/90 backdrop-blur-xl border border-white/10 shadow-2xl py-2.5 px-4 sm:py-3 sm:px-6" : "bg-[#050816]/55 backdrop-blur-md border border-white/5 py-2.5 px-4 sm:py-4 sm:px-5"
         }`}
       >
         <div className="flex items-center justify-between">
@@ -182,11 +182,11 @@ export default function Navbar() {
             />
 
             <motion.div
-              initial={{ opacity: 0, y: -20, scale: 0.95 }}
+              initial={{ opacity: 0, y: -12, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.95 }}
-              transition={{ duration: 0.25 }}
-              className="fixed top-20 left-[4%] right-[4%] z-50 glass-panel rounded-2xl p-6 md:hidden border border-slate-750 shadow-2xl max-h-[80vh] overflow-y-auto"
+              exit={{ opacity: 0, y: -12, scale: 0.96 }}
+              transition={{ duration: 0.2 }}
+              className="fixed top-[72px] left-[3%] right-[3%] z-50 glass-panel rounded-2xl p-5 md:hidden border border-slate-750 shadow-2xl max-h-[80vh] overflow-y-auto"
             >
             <div className="flex flex-col gap-4">
               {NAV_ITEMS.map((item) => {

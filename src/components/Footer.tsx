@@ -28,11 +28,11 @@ export default function Footer() {
   };
 
   return (
-    <footer className="py-12 px-4 border-t border-slate-900 relative overflow-hidden bg-slate-950/40">
+    <footer className="py-10 sm:py-12 px-4 border-t border-slate-900 relative overflow-hidden bg-slate-950/40">
       {/* Background neon soft blur glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-20 bg-accent-purple/10 blur-3xl pointer-events-none" />
+      <div className="hidden sm:block absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-20 bg-accent-purple/10 blur-3xl pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 relative z-10 font-mono text-xs text-slate-400">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6 relative z-10 font-mono text-xs text-slate-400 text-center md:text-left">
         
         {/* Left column */}
         <div className="flex items-center gap-2">

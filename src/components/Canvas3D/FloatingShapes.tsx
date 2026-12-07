@@ -29,14 +29,14 @@ function drawRoundedRect(
 // 1. Interactive Fluid Particle Wave (Digital Horizon Grid)
 function DigitalWave() {
   const meshRef = useRef<THREE.Points>(null);
-  const rows = 45;
-  const cols = 45;
+  const rows = 32;
+  const cols = 32;
   const count = rows * cols;
 
   const [positions, initialY] = useMemo(() => {
     const pos = new Float32Array(count * 3);
     const initY = new Float32Array(count);
-    const spacing = 0.55;
+    const spacing = 0.72;
     const xOffset = (cols * spacing) / 2;
     const zOffset = (rows * spacing) / 2;
 

@@ -72,11 +72,11 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-28 px-4 relative scroll-mt-24">
+    <section id="contact" className="py-16 sm:py-24 lg:py-28 px-4 relative scroll-mt-24">
       <div className="max-w-6xl mx-auto relative z-10">
 
         {/* Section Heading */}
-        <div className="flex flex-col items-center mb-16 text-center">
+        <div className="flex flex-col items-center mb-10 sm:mb-16 text-center">
           <span className="text-xs font-mono tracking-[0.3em] text-accent-blue uppercase mb-2">
             06 // CHANNELS
           </span>
@@ -86,16 +86,16 @@ export default function Contact() {
           <div className="h-[1px] w-24 bg-gradient-to-r from-accent-purple to-accent-blue mt-4" />
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
+        <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 items-start">
 
           {/* Contact Details & Fast Channels Panel */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 min-w-0 space-y-6">
             <div className="glass-panel p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-800 space-y-6 shadow-2xl">
               <div>
                 <span className="text-[10px] font-mono tracking-[0.2em] text-accent-blue uppercase font-semibold block mb-2">
                   DIRECT TRANSMISSION HUB
                 </span>
-                <h3 className="text-2xl font-bold text-white font-mono uppercase tracking-wide">
+                <h3 className="text-xl sm:text-2xl font-bold text-white font-mono uppercase tracking-wide">
                   Let's engineer something exceptional together.
                 </h3>
                 <p className="text-slate-350 text-xs sm:text-sm leading-relaxed mt-3 font-normal">
@@ -106,14 +106,14 @@ export default function Contact() {
               {/* Quick Info Badges */}
               <div className="space-y-3 pt-2">
                 {/* Email Direct */}
-                <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-850 flex items-center justify-between gap-3 group hover:border-accent-purple/50 transition-all">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-accent-blue">
+                <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-slate-850 flex items-center justify-between gap-2.5 sm:gap-3 group hover:border-accent-purple/50 transition-all">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                    <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-accent-blue shrink-0">
                       <Mail className="w-4 h-4" />
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <span className="text-[9px] font-mono text-slate-500 uppercase tracking-widest block font-semibold">DIRECT EMAIL</span>
-                      <a href="mailto:bounouayounes560@gmail.com" className="text-[11px] sm:text-xs font-bold text-white hover:text-accent-purple transition-colors font-mono break-all sm:break-normal">
+                      <a href="mailto:bounouayounes560@gmail.com" className="text-[11px] sm:text-xs font-bold text-white hover:text-accent-purple transition-colors font-mono break-all sm:break-normal block">
                         bounouayounes560@gmail.com
                       </a>
                     </div>
@@ -121,7 +121,7 @@ export default function Contact() {
 
                   <button
                     onClick={handleCopyEmail}
-                    className="p-2 rounded-lg bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-400 hover:text-white transition-all text-xs"
+                    className="p-2 rounded-lg bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-400 hover:text-white transition-all text-xs shrink-0"
                     title="Copy Email"
                     aria-label="Copy Email"
                   >
@@ -130,14 +130,14 @@ export default function Contact() {
                 </div>
 
                 {/* WhatsApp Direct */}
-                <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-850 flex items-center justify-between gap-3 group hover:border-emerald-500/50 transition-all">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-emerald-400">
+                <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-slate-850 flex items-center justify-between gap-2.5 sm:gap-3 group hover:border-emerald-500/50 transition-all">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                    <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-emerald-400 shrink-0">
                       <Whatsapp className="w-4 h-4" />
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <span className="text-[9px] font-mono text-slate-500 uppercase tracking-widest block font-semibold">WHATSAPP DIRECT</span>
-                      <a href="https://wa.me/213657533005" target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-white hover:text-emerald-400 transition-colors font-mono">
+                      <a href="https://wa.me/213657533005" target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-white hover:text-emerald-400 transition-colors font-mono block truncate">
                         +213 657 53 30 05
                       </a>
                     </div>
@@ -147,7 +147,7 @@ export default function Contact() {
                     href="https://wa.me/213657533005"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-400 hover:text-emerald-400 transition-all text-xs"
+                    className="p-2 rounded-lg bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-400 hover:text-emerald-400 transition-all text-xs shrink-0"
                     title="Chat on WhatsApp"
                     aria-label="Chat on WhatsApp"
                   >
@@ -196,9 +196,9 @@ export default function Contact() {
           </div>
 
           {/* Contact Form Console */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             <form onSubmit={handleSubmit} className="glass-panel p-4 sm:p-7 md:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 space-y-5 shadow-2xl relative overflow-hidden">
-              <div className="flex items-center justify-between border-b border-slate-850 pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-850 pb-4">
                 <span className="text-[10px] font-mono tracking-[0.2em] text-accent-purple block uppercase font-bold">
                   COMMUNICATION CONSOLE
                 </span>
@@ -225,7 +225,7 @@ export default function Contact() {
                       placeholder="e.g. John Doe / Tech Corp"
                       className={`w-full px-4 py-3 rounded-xl bg-slate-950/70 border ${
                         errors.name ? "border-red-500/60" : "border-slate-850 focus:border-accent-purple"
-                      } text-xs font-mono text-white placeholder-slate-500 outline-none transition-colors shadow-inner`}
+                      } text-base sm:text-xs font-mono text-white placeholder-slate-500 outline-none transition-colors shadow-inner`}
                     />
                     {errors.name && (
                       <span className="text-[10px] font-mono text-red-400 flex items-center gap-1 mt-1">
@@ -249,7 +249,7 @@ export default function Contact() {
                       placeholder="name@domain.com"
                       className={`w-full px-4 py-3 rounded-xl bg-slate-950/70 border ${
                         errors.email ? "border-red-500/60" : "border-slate-850 focus:border-accent-purple"
-                      } text-xs font-mono text-white placeholder-slate-500 outline-none transition-colors shadow-inner`}
+                      } text-base sm:text-xs font-mono text-white placeholder-slate-500 outline-none transition-colors shadow-inner`}
                     />
                     {errors.email && (
                       <span className="text-[10px] font-mono text-red-400 flex items-center gap-1 mt-1">
@@ -272,7 +272,7 @@ export default function Contact() {
                     onChange={handleInputChange}
                     disabled={status === "sending"}
                     placeholder="e.g. Full Stack Web Application / Contract Inquiry"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-950/70 border border-slate-850 focus:border-accent-purple text-xs font-mono text-white placeholder-slate-500 outline-none transition-colors shadow-inner"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-950/70 border border-slate-850 focus:border-accent-purple text-base sm:text-xs font-mono text-white placeholder-slate-500 outline-none transition-colors shadow-inner"
                   />
                 </div>
 
@@ -291,7 +291,7 @@ export default function Contact() {
                     placeholder="Tell me about your goals, timelines, and technical requirements..."
                     className={`w-full px-4 py-3 rounded-xl bg-slate-950/70 border ${
                       errors.message ? "border-red-500/60" : "border-slate-850 focus:border-accent-purple"
-                    } text-xs font-mono text-white placeholder-slate-500 outline-none transition-colors resize-none shadow-inner`}
+                    } text-base sm:text-xs font-mono text-white placeholder-slate-500 outline-none transition-colors resize-none shadow-inner`}
                   />
                   {errors.message && (
                     <span className="text-[10px] font-mono text-red-400 flex items-center gap-1 mt-1">

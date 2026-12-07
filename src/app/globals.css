@@ -37,10 +37,11 @@
   background: linear-gradient(180deg, #38BDF8, #7C3AED);
 }
 
+html,
 body {
   background-color: #050816;
   color: #E2E8F0;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-geist-sans), sans-serif;
   selection-background-color: #7C3AED;
   selection-color: #FFFFFF;
@@ -66,10 +67,27 @@ body {
 
 .glass-panel-glow {
   background: rgba(10, 14, 28, 0.90);
-  backdrop-filter: blur(32px);
-  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   border: 1px solid rgba(124, 58, 237, 0.28);
   box-shadow: 0 0 30px rgba(124, 58, 237, 0.15);
+}
+
+/* Lighter blur on mobile devices for smooth 60fps scrolling */
+@media (max-width: 767px) {
+  .glass-panel {
+    background: rgba(9, 13, 26, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  .glass-panel-glow {
+    background: rgba(10, 14, 28, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.12);
+  }
 }
 
 .glass-nav {

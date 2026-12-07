@@ -50,11 +50,11 @@ const SERVICES_DATA = [
 
 export default function Services() {
   return (
-    <section id="services" className="py-28 px-4 relative scroll-mt-24">
+    <section id="services" className="py-16 sm:py-24 lg:py-28 px-4 relative scroll-mt-24">
       <div className="max-w-6xl mx-auto relative z-10">
         
         {/* Section Heading */}
-        <div className="flex flex-col items-center mb-16 text-center">
+        <div className="flex flex-col items-center mb-10 sm:mb-16 text-center">
           <span className="text-xs font-mono tracking-[0.3em] text-accent-blue uppercase mb-2">
             05 // SOLUTIONS
           </span>
@@ -65,14 +65,14 @@ export default function Services() {
         </div>
 
         {/* Bento-style Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7 items-stretch">
           {SERVICES_DATA.map((service, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.45, delay: idx * 0.05 }}
               className="glass-panel p-5 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-800 hover:border-slate-700/80 hover:shadow-[0_0_30px_rgba(124,58,237,0.12)] transition-all duration-300 relative group flex flex-col justify-between overflow-hidden shadow-xl"
             >
               {/* Dynamic Top Hover Accent */}

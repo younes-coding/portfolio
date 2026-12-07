@@ -109,11 +109,11 @@ const TIMELINE_DATA: TimelineEvent[] = [
 
 export default function Timeline() {
   return (
-    <section id="experience" className="py-28 px-4 sm:px-6 lg:px-8 relative scroll-mt-24">
+    <section id="experience" className="py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 relative scroll-mt-24">
       <div className="max-w-6xl mx-auto relative z-10">
         
         {/* Section Heading */}
-        <div className="flex flex-col items-center mb-16 text-center">
+        <div className="flex flex-col items-center mb-10 sm:mb-16 text-center">
           <span className="text-xs font-mono tracking-[0.3em] text-accent-blue uppercase mb-2 font-semibold">
             04 // PROFESSIONAL COMPETENCIES & TRACK RECORD
           </span>
@@ -125,31 +125,31 @@ export default function Timeline() {
 
         {/* Software Development Lifecycle (SDLC) Pipeline Overview Banner */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16 glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 relative overflow-hidden shadow-2xl"
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.45 }}
+          className="mb-10 sm:mb-16 glass-panel p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 relative overflow-hidden shadow-2xl"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-850 gap-2 mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 sm:pb-5 border-b border-slate-850 gap-2 mb-5 sm:mb-6">
             <div>
               <span className="text-[10px] font-mono text-accent-purple tracking-widest uppercase font-bold flex items-center gap-1.5">
-                <Cpu className="w-3.5 h-3.5 text-accent-purple" /> COMPLETE SOFTWARE DEVELOPMENT LIFECYCLE (SDLC)
+                <Cpu className="w-3.5 h-3.5 text-accent-purple shrink-0" /> COMPLETE SOFTWARE DEVELOPMENT LIFECYCLE (SDLC)
               </span>
-              <h3 className="text-lg sm:text-xl font-bold text-white font-mono mt-0.5">
+              <h3 className="text-base sm:text-xl font-bold text-white font-mono mt-0.5">
                 From Conceptual Analysis to Live Production Deployment
               </h3>
             </div>
-            <span className="text-[10px] font-mono px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-bold self-start sm:self-auto">
+            <span className="text-[10px] font-mono px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-bold self-start sm:self-auto shrink-0">
               PROVEN END-TO-END PIPELINE
             </span>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4">
             {SDLC_STAGES.map((stage, idx) => (
               <div
                 key={idx}
-                className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-850 flex flex-col justify-between group hover:border-accent-purple/50 transition-all shadow-md"
+                className="p-3 sm:p-3.5 rounded-2xl bg-slate-950/80 border border-slate-850 flex flex-col justify-between group hover:border-accent-purple/50 transition-all shadow-md"
               >
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[10px] font-mono font-bold text-accent-purple bg-accent-purple/10 px-2 py-0.5 rounded">
@@ -173,17 +173,17 @@ export default function Timeline() {
         </motion.div>
 
         {/* Detailed Experience Timeline Track */}
-        <div className="relative border-l border-slate-800/80 ml-2 sm:ml-4 md:ml-40 pl-6 sm:pl-8 md:pl-12 space-y-12">
+        <div className="relative border-l border-slate-800/80 ml-3 sm:ml-4 md:ml-40 pl-6 sm:pl-8 md:pl-12 space-y-8 sm:space-y-12">
           {/* Vertical glowing spine */}
           <div className="absolute top-0 bottom-0 left-[-1px] w-[2px] bg-gradient-to-b from-accent-purple via-accent-blue to-transparent shadow-[0_0_12px_rgba(124,58,237,0.35)] pointer-events-none" />
 
           {TIMELINE_DATA.map((event, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.45, delay: idx * 0.05 }}
               className="relative group"
             >
               {/* Desktop Left Identifier */}
@@ -200,7 +200,7 @@ export default function Timeline() {
               </div>
 
               {/* Central Timeline Node Dot */}
-              <div className="absolute -left-[33px] sm:-left-[41px] md:-left-[57px] top-1.5 w-6 h-6 rounded-full bg-slate-950 border border-slate-800 flex items-center justify-center group-hover:border-accent-purple transition-colors shadow-[0_0_10px_rgba(0,0,0,0.9)] z-10">
+              <div className="absolute -left-[36px] sm:-left-[44px] md:-left-[60px] top-1.5 w-6 h-6 rounded-full bg-slate-950 border border-slate-800 flex items-center justify-center group-hover:border-accent-purple transition-colors shadow-[0_0_10px_rgba(0,0,0,0.9)] z-10">
                 <div className="w-2.5 h-2.5 rounded-full bg-slate-900 flex items-center justify-center group-hover:bg-accent-purple transition-all duration-300">
                   <div className="opacity-0 group-hover:opacity-100 transition-opacity w-1 h-1 rounded-full bg-white" />
                 </div>
@@ -210,7 +210,7 @@ export default function Timeline() {
               <div className="glass-panel p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 group-hover:border-slate-750 transition-all duration-300 relative shadow-2xl space-y-4">
                 
                 {/* Mobile Badge Row */}
-                <div className="flex items-center justify-between md:hidden mb-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 md:hidden mb-2">
                   <span className="text-[10px] font-mono font-bold text-accent-blue bg-accent-blue/10 border border-accent-blue/20 px-2.5 py-0.5 rounded">
                     {event.year}
                   </span>
@@ -220,15 +220,15 @@ export default function Timeline() {
                 </div>
 
                 {/* Card Title & Icon Header */}
-                <div className="flex items-center gap-3.5 pb-3 border-b border-slate-850">
-                  <div className="p-3 rounded-2xl bg-slate-950 border border-slate-900 text-slate-300 group-hover:text-accent-blue group-hover:border-accent-purple/40 transition-all shadow-md shrink-0">
+                <div className="flex items-start sm:items-center gap-3 sm:gap-3.5 pb-3 border-b border-slate-850">
+                  <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-950 border border-slate-900 text-slate-300 group-hover:text-accent-blue group-hover:border-accent-purple/40 transition-all shadow-md shrink-0">
                     {event.icon}
                   </div>
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-accent-blue transition-colors leading-snug">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-base sm:text-xl font-bold text-white group-hover:text-accent-blue transition-colors leading-snug">
                       {event.role}
                     </h3>
-                    <h4 className="text-xs font-mono text-slate-400 uppercase tracking-wider mt-0.5 font-medium">
+                    <h4 className="text-[11px] sm:text-xs font-mono text-slate-400 uppercase tracking-wider mt-0.5 font-medium break-words">
                       {event.scope}
                     </h4>
                   </div>

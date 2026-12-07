@@ -45,11 +45,11 @@ const SKILL_CATEGORIES = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-28 px-4 relative scroll-mt-24">
+    <section id="skills" className="py-16 sm:py-24 lg:py-28 px-4 relative scroll-mt-24">
       <div className="max-w-5xl mx-auto relative z-10">
         
         {/* Section Heading */}
-        <div className="flex flex-col items-center mb-16 text-center">
+        <div className="flex flex-col items-center mb-10 sm:mb-16 text-center">
           <span className="text-xs font-mono tracking-[0.3em] text-accent-blue uppercase mb-2">
             02 // MATRIX
           </span>
@@ -60,14 +60,14 @@ export default function Skills() {
         </div>
 
         {/* Modular Category Layout */}
-        <div className="grid md:grid-cols-3 gap-8 items-stretch">
+        <div className="grid md:grid-cols-3 gap-5 sm:gap-7 lg:gap-8 items-stretch">
           {SKILL_CATEGORIES.map((category, catIdx) => (
             <motion.div
               key={catIdx}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: catIdx * 0.15 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.45, delay: catIdx * 0.06 }}
               className="glass-panel p-4 sm:p-6 md:p-7 rounded-2xl sm:rounded-3xl border border-slate-800 hover:border-accent-purple/40 transition-all duration-300 relative group flex flex-col justify-between shadow-2xl"
             >
               {/* Outer floating shadow effect */}
@@ -108,8 +108,8 @@ export default function Skills() {
                         <motion.div
                           initial={{ width: 0 }}
                           whileInView={{ width: skill.level }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 1.2, ease: "easeOut" }}
+                          viewport={{ once: true, amount: "some" }}
+                          transition={{ duration: 0.8, ease: "easeOut" }}
                           className="h-full rounded-full bg-gradient-to-r from-accent-purple to-accent-blue group-hover/skill:brightness-110 transition-all"
                         />
                       </div>
@@ -122,32 +122,31 @@ export default function Skills() {
         </div>
 
         {/* Ecosystem Integrations Cloud */}
-        <div className="mt-12 glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800">
-          <div className="flex items-center justify-between mb-5 border-b border-slate-850 pb-3">
+        <div className="mt-8 sm:mt-12 glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 border border-slate-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 border-b border-slate-850 pb-3">
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-accent-blue" />
+              <Layers className="w-4 h-4 text-accent-blue shrink-0" />
               <span className="text-xs font-mono tracking-widest text-slate-300 uppercase font-semibold">
                 COMPLETE PRODUCTION TOOLKIT
               </span>
             </div>
-            <span className="text-[10px] font-mono text-accent-purple bg-accent-purple/10 px-2.5 py-0.5 rounded-full border border-accent-purple/20">
+            <span className="text-[10px] font-mono text-accent-purple bg-accent-purple/10 px-2.5 py-0.5 rounded-full border border-accent-purple/20 w-fit">
               MODULAR ARCHITECTURE
             </span>
           </div>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2 sm:gap-2.5">
             {[
               "Laravel", "PHP 8", "Next.js 15", "React 19", "TypeScript", "Node.js", "Express.js", 
               "MySQL", "PostgreSQL", "Tailwind CSS", "REST APIs", "JWT Auth", 
               "Framer Motion", "Git", "GitHub", "Figma", "Vite", "ESLint", "Postman", "Responsive Design"
             ].map((tech, idx) => (
-              <motion.span
+              <span
                 key={idx}
-                whileHover={{ scale: 1.05, y: -2, borderColor: "#7C3AED" }}
-                className="px-3.5 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs font-mono text-slate-300 hover:text-white transition-all cursor-default"
+                className="px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-accent-purple hover:-translate-y-0.5 text-[11px] sm:text-xs font-mono text-slate-300 hover:text-white transition-all cursor-default"
               >
                 #{tech}
-              </motion.span>
+              </span>
             ))}
           </div>
         </div>
