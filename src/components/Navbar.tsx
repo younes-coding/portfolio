@@ -18,7 +18,7 @@ const SECTION_HREFS = [
 ];
 
 export default function Navbar() {
-  const { lang, toggleLang, t } = useLanguage();
+  const { toggleLang, t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("#home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -183,7 +183,7 @@ export default function Navbar() {
               className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-700 hover:border-accent-blue text-[11px] font-bold text-slate-200 hover:text-white transition-colors"
             >
               <Globe className="w-3.5 h-3.5 text-accent-blue" />
-              <span>{lang === "en" ? "عربي" : "EN"}</span>
+              <span>{t.nav.switchLabel}</span>
             </button>
 
             <button
