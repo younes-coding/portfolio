@@ -61,7 +61,7 @@ export default function About() {
         </div>
 
         {/* Narrative & Developer Specs Hub */}
-        <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
           
           {/* Detailed Narrative & Biography */}
           <motion.div
@@ -228,7 +228,7 @@ export default function About() {
         </div>
 
         {/* Pillars / Values Grid */}
-        <div className="grid md:grid-cols-3 gap-5 sm:gap-6 mt-8 sm:mt-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mt-8 sm:mt-12">
           {VALUE_CARDS.map((card, idx) => (
             <motion.div
               key={idx}

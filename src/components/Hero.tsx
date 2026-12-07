@@ -80,7 +80,7 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto relative z-10 w-full">
         
         {/* Main 2-Column Side-by-Side Hero Container */}
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left Column: Text, Title, Description & Action Controls */}
           <div className="lg:col-span-7 min-w-0 flex flex-col text-left space-y-5 sm:space-y-6">

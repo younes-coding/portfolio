@@ -60,7 +60,7 @@ export default function Skills() {
         </div>
 
         {/* Modular Category Layout */}
-        <div className="grid md:grid-cols-3 gap-5 sm:gap-7 lg:gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7 lg:gap-8 items-stretch">
           {SKILL_CATEGORIES.map((category, catIdx) => (
             <motion.div
               key={catIdx}

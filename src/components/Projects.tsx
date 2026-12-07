@@ -187,7 +187,7 @@ function TiltCard({ project, onOpenDetails }: { project: Project; onOpenDetails:
         }
       }}
       onClick={onOpenDetails}
-      className="relative glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-7 border border-slate-800 hover:border-slate-700 focus:outline-none focus:ring-2 focus:ring-accent-purple transition-all duration-300 w-full h-full flex flex-col justify-between overflow-hidden shadow-2xl group cursor-pointer"
+      className="relative glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-7 border border-slate-800 hover:border-slate-700 focus:outline-none focus:ring-2 focus:ring-accent-purple transition-all duration-300 w-full max-w-full min-w-0 h-full flex flex-col justify-between overflow-hidden shadow-2xl group cursor-pointer"
     >
       {/* Dynamic Background Hover Glow (Desktop only for mobile perf) */}
       <div
@@ -242,30 +242,30 @@ function TiltCard({ project, onOpenDetails }: { project: Project; onOpenDetails:
         </div>
 
         {/* Project Full Title */}
-        <div className="min-h-[3rem] sm:min-h-[3.25rem] flex items-center mb-1">
-          <h3 className="text-base sm:text-xl font-bold text-white group-hover:text-accent-blue transition-colors line-clamp-2 leading-snug">
+        <div className="min-h-[3rem] sm:min-h-[3.25rem] flex items-center mb-1 min-w-0 w-full">
+          <h3 className="text-base sm:text-xl font-bold text-white group-hover:text-accent-blue transition-colors line-clamp-2 leading-snug break-words">
             {project.title}
           </h3>
         </div>
 
         {/* English Subtitle */}
-        <div className="min-h-[1.25rem] mb-2.5 sm:mb-3 flex items-center">
-          <span className="text-[11px] sm:text-xs font-mono text-accent-purple font-semibold line-clamp-1 truncate">
+        <div className="min-h-[1.25rem] mb-2.5 sm:mb-3 flex items-center min-w-0 w-full">
+          <span className="text-[11px] sm:text-xs font-mono text-accent-purple font-semibold line-clamp-2 leading-snug">
             {project.subtitle}
           </span>
         </div>
 
         {/* English Description Preview */}
-        <div className="min-h-[3.5rem] sm:min-h-[4.25rem] mb-4 flex items-start">
-          <p className="text-slate-350 text-xs sm:text-sm leading-relaxed line-clamp-3 font-normal">
+        <div className="min-h-[3.5rem] sm:min-h-[4.25rem] mb-4 flex items-start min-w-0 w-full">
+          <p className="text-slate-350 text-xs sm:text-sm leading-relaxed line-clamp-3 font-normal break-words">
             {project.desc}
           </p>
         </div>
 
         {/* Tech Badges (Consistent height zone) */}
-        <div className="min-h-[4rem] flex flex-wrap content-start gap-1.5 mb-2">
+        <div className="min-h-[4rem] flex flex-wrap content-start gap-1.5 mb-2 min-w-0 w-full">
           {project.techs.map((tech, idx) => (
-            <span key={idx} className="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-850 text-[11px] font-mono text-slate-300">
+            <span key={idx} className="px-2 sm:px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-850 text-[10px] sm:text-[11px] font-mono text-slate-300">
               {tech}
             </span>
           ))}
@@ -274,13 +274,13 @@ function TiltCard({ project, onOpenDetails }: { project: Project; onOpenDetails:
       </div>
 
       {/* Bottom Fixed Section */}
-      <div className="pt-2">
+      <div className="pt-2 min-w-0 w-full">
         {/* Micro-Stats Display */}
-        <div className="grid grid-cols-2 gap-4 py-3 border-t border-slate-900/80 mb-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 py-3 border-t border-slate-900/80 mb-4">
           {project.stats.map((s, idx) => (
-            <div key={idx}>
-              <span className="text-[9px] font-mono text-slate-500 block uppercase tracking-wider">{s.label}</span>
-              <span className="text-xs sm:text-sm font-bold text-white font-mono">{s.value}</span>
+            <div key={idx} className="min-w-0">
+              <span className="text-[9px] font-mono text-slate-500 block uppercase tracking-wider truncate">{s.label}</span>
+              <span className="text-xs sm:text-sm font-bold text-white font-mono block truncate">{s.value}</span>
             </div>
           ))}
         </div>
@@ -395,9 +395,9 @@ export default function Projects() {
         {/* 3D Tilt Cards Grid (Equal Heights & Perfectly Balanced Grid) */}
         <motion.div
           layout
-          className={`grid gap-7 items-stretch perspective-1000 ${
+          className={`grid grid-cols-1 gap-6 sm:gap-7 items-stretch perspective-1000 w-full ${
             filteredProjects.length === 1
-              ? "grid-cols-1 max-w-lg mx-auto"
+              ? "max-w-lg mx-auto"
               : filteredProjects.length === 2
               ? "md:grid-cols-2 max-w-5xl mx-auto"
               : "md:grid-cols-2 lg:grid-cols-3"
@@ -411,8 +411,8 @@ export default function Projects() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4 }}
-                className="h-full"
+                transition={{ duration: 0.35 }}
+                className="h-full min-w-0 w-full"
               >
                 <TiltCard
                   project={project}

@@ -86,7 +86,7 @@ export default function Contact() {
           <div className="h-[1px] w-24 bg-gradient-to-r from-accent-purple to-accent-blue mt-4" />
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
 
           {/* Contact Details & Fast Channels Panel */}
           <div className="lg:col-span-5 min-w-0 space-y-6">
@@ -209,7 +209,7 @@ export default function Contact() {
 
               {/* Form Input fields */}
               <div className="space-y-4">
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Name */}
                   <div className="space-y-1">
                     <label htmlFor="contact-name" className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block font-semibold">
